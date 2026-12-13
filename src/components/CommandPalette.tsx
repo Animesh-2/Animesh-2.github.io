@@ -22,6 +22,7 @@ export function CommandPalette() {
       { label: "Send me an email", hint: "Contact", icon: <Mail size={16} />, run: () => (location.href = `mailto:${profile.email}`) },
       { label: "Open GitHub", hint: "Link", icon: <Github size={16} />, run: () => window.open(profile.github, "_blank") },
       { label: "Open LinkedIn", hint: "Link", icon: <Linkedin size={16} />, run: () => window.open(profile.linkedin, "_blank") },
+      { label: "Summon a bug 🐛 (squash it!)", hint: "Fun", icon: <Sparkles size={16} />, run: () => emit("bug") },
       { label: "Throw confetti", hint: "Fun", icon: <Sparkles size={16} />, run: () => emit("confetti") },
       { label: "Party mode", hint: "Fun", icon: <PartyPopper size={16} />, run: () => emit("party") },
       { label: "Enter the Matrix", hint: "Fun", icon: <T size={16} />, run: () => emit("matrix") },

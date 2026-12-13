@@ -2,11 +2,12 @@
 import { motion, useAnimationFrame, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { profile, skills } from "@/data/portfolio";
-import { emit } from "@/lib/fx";
+import { INTRO, emit } from "@/lib/fx";
 import { pointer } from "@/lib/pointer";
 import { Github, Linkedin } from "./Brand";
+import { CodeCard } from "./CodeCard";
 import { ParticleField } from "./ParticleField";
 
 function useTyping(words: string[]) {
@@ -23,7 +24,7 @@ function useTyping(words: string[]) {
       else if (del && i === 0) { del = false; w = (w + 1) % words.length; delay = 300; }
       t = setTimeout(tick, delay);
     };
-    t = setTimeout(tick, 600);
+    t = setTimeout(tick, INTRO * 1000 + 400);
     return () => clearTimeout(t);
   }, [words]);
   return text;
@@ -54,7 +55,7 @@ function Letter({ ch, i, total, solid }: { ch: string; i: number; total: number;
     <motion.span
       initial={{ y: "110%", rotate: 12, opacity: 0 }}
       animate={{ y: 0, rotate: 0, opacity: 1 }}
-      transition={{ delay: 0.15 + i * 0.06, type: "spring", stiffness: 120, damping: 14 }}
+      transition={{ delay: INTRO + 0.1 + i * 0.06, type: "spring", stiffness: 120, damping: 14 }}
       className="inline-block"
     >
       <motion.span
@@ -79,6 +80,16 @@ function Word({ text, solid, dot }: { text: string; solid?: boolean; dot?: boole
     </span>
   );
 }
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 5) return "Burning the midnight oil";
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  if (h < 21) return "Good evening";
+  return "Night owl detected 🦉";
+}
+const noop = () => () => {};
 
 function Magnetic({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -138,6 +149,8 @@ function PhotoOrbit() {
         </div>
       </motion.div>
 
+      <CodeCard />
+
       {/* orbiting logos */}
       {ORBIT.map((s, i) => (
         <div key={s.name} className="absolute inset-0" style={{ rotate: `${i * 72}deg` }}>
@@ -158,6 +171,7 @@ function PhotoOrbit() {
 
 export function Hero() {
   const text = useTyping(profile.roles);
+  const hello = useSyncExternalStore(noop, greeting, () => "Hi");
   const ref = useRef<HTMLElement>(null);
   const bgY = useMotionValue(0);
 
@@ -188,28 +202,28 @@ export function Hero() {
 
       <div className="wrap grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
         <div>
-          <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="font-mono text-a2">
+          <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: INTRO }} className="font-mono text-a2">
             <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-green-400" />
-            Hi, my name is
+            {hello}, my name is
           </motion.p>
           <h1 aria-label="Animesh Singh" className="mt-4 text-[clamp(3.6rem,11.5vw,12rem)] font-black leading-[0.88] tracking-tighter">
             <Word text="Animesh" />
             <Word text="Singh" solid dot />
           </h1>
           <motion.p
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.9 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: INTRO + 0.8 }}
             className="mt-8 h-10 font-mono text-xl text-muted sm:text-3xl"
           >
             I&apos;m a <span className="caret text-fg">{text}</span>
           </motion.p>
           <motion.p
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.05 }}
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: INTRO + 0.95 }}
             className="mt-4 max-w-2xl text-lg leading-relaxed text-muted"
           >
             I build fast, polished web apps, from pixel-perfect interfaces to real-time backends.
           </motion.p>
           <motion.div
-            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2 }}
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: INTRO + 1.1 }}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
             <Magnetic>
@@ -232,7 +246,7 @@ export function Hero() {
           </p>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4, duration: 1, type: "spring" }}>
+        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: INTRO + 0.3, duration: 1, type: "spring" }}>
           <PhotoOrbit />
         </motion.div>
       </div>

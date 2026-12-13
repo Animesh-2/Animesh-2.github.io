@@ -18,6 +18,7 @@ const HELP = [
   "  matrix      enter the matrix",
   "  party       disco mode",
   "  coffee      ☕",
+  "  bug         summon a bug to squash 🐛",
   "  clear       clear the screen",
   "(there may be hidden ones… try `sudo`)",
 ];
@@ -37,6 +38,7 @@ function run(cmd: string): string[] | "clear" {
     case "matrix": emit("matrix"); return ["Follow the white rabbit… (Esc to exit)"];
     case "party": emit("party"); return ["🪩 Let's go!"];
     case "coffee": return ["    ( (", "     ) )", "  ........", "  |      |]", "  \\      /", "   `----'", "Brewed. Productivity +100."];
+    case "bug": emit("bug"); return ["A wild bug appears! 🐛 Click it before it escapes."];
     case "clear": return "clear";
     case "sudo":
       if (rest.join(" ").includes("hire")) { emit("confetti"); scrollToId("contact"); return ["[sudo] permission granted. Excellent choice. 🚀", "Taking you to the contact section…"]; }

@@ -1,4 +1,7 @@
-export type FxEvent = "confetti" | "matrix" | "party" | "palette";
+export type FxEvent = "confetti" | "matrix" | "party" | "palette" | "bug";
+
+/** Seconds the boot screen takes before the hero animations start. */
+export const INTRO = 2.0;
 
 export function emit(name: FxEvent) {
   window.dispatchEvent(new CustomEvent(`fx:${name}`));
@@ -22,11 +25,27 @@ export function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-export function toggleTheme() {
+export function toggleTheme(origin?: { x: number; y: number }) {
   const el = document.documentElement;
   const next = el.dataset.theme === "light" ? "dark" : "light";
-  el.dataset.theme = next;
-  localStorage.setItem("theme", next);
-  window.dispatchEvent(new Event("themechange"));
+  const apply = () => {
+    el.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    window.dispatchEvent(new Event("themechange"));
+  };
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } };
+  if (!doc.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    apply();
+    return next;
+  }
+  const x = origin?.x ?? innerWidth - 60;
+  const y = origin?.y ?? 30;
+  const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  doc.startViewTransition(apply).ready.then(() =>
+    el.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
+      { duration: 750, easing: "cubic-bezier(.65,0,.35,1)", pseudoElement: "::view-transition-new(root)" },
+    ),
+  );
   return next;
 }

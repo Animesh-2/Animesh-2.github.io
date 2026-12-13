@@ -86,7 +86,7 @@ export function Navbar() {
             <Command size={14} /> <span>Ctrl K</span>
           </button>
           <button
-            onClick={() => toggleTheme()}
+            onClick={(e) => toggleTheme({ x: e.clientX, y: e.clientY })}
             className="grid h-9 w-9 place-items-center rounded-full glass transition hover:scale-110"
             aria-label="Toggle theme"
           >
