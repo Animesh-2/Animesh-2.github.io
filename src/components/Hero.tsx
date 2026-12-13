@@ -1,6 +1,7 @@
 "use client";
 import { motion, useAnimationFrame, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { profile, skills } from "@/data/portfolio";
@@ -90,6 +91,19 @@ function greeting() {
   return "Night owl detected 🦉";
 }
 const noop = () => () => {};
+const Hero3D = dynamic(() => import("./Hero3D"), { ssr: false });
+
+let webglOk: boolean | undefined;
+function canWebGL() {
+  if (webglOk !== undefined) return webglOk;
+  try {
+    const c = document.createElement("canvas");
+    webglOk = !!(c.getContext("webgl2") || c.getContext("webgl")) && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    webglOk = false;
+  }
+  return webglOk;
+}
 
 function Magnetic({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -172,6 +186,7 @@ function PhotoOrbit() {
 export function Hero() {
   const text = useTyping(profile.roles);
   const hello = useSyncExternalStore(noop, greeting, () => "Hi");
+  const has3D = useSyncExternalStore(noop, canWebGL, () => true);
   const ref = useRef<HTMLElement>(null);
   const bgY = useMotionValue(0);
 
@@ -189,7 +204,7 @@ export function Hero() {
   }, [bgY]);
 
   return (
-    <section ref={ref} id="home" className="noise relative flex min-h-screen items-center overflow-hidden pb-20 pt-28">
+    <section ref={ref} id="home" className="noise relative flex min-h-screen flex-col justify-center overflow-hidden pb-10 pt-28 lg:flex-row lg:items-center lg:pb-20">
       {/* living background */}
       <motion.div style={{ y: bgY }} className="absolute inset-0 -z-10">
         <div className="aurora-1 absolute -left-[10%] -top-[10%] h-[60vw] w-[60vw] rounded-full bg-a1 opacity-25 blur-[120px]" />
@@ -198,10 +213,10 @@ export function Hero() {
         <div className="grid-bg absolute inset-0" />
         <div className="spot-grid absolute inset-0" />
       </motion.div>
-      <div className="absolute inset-0 -z-10"><ParticleField /></div>
+      {!has3D && <div className="absolute inset-0 -z-10"><ParticleField /></div>}
 
-      <div className="wrap grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]">
-        <div>
+      <div className={`wrap relative z-10 ${has3D ? "" : "grid items-center gap-12 lg:grid-cols-[1.35fr_1fr]"}`}>
+        <div className={has3D ? "lg:max-w-[54%]" : ""}>
           <motion.p initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: INTRO }} className="font-mono text-a2">
             <span className="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-green-400" />
             {hello}, my name is
@@ -246,10 +261,22 @@ export function Hero() {
           </p>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: INTRO + 0.3, duration: 1, type: "spring" }}>
-          <PhotoOrbit />
-        </motion.div>
+        {!has3D && (
+          <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: INTRO + 0.3, duration: 1, type: "spring" }}>
+            <PhotoOrbit />
+          </motion.div>
+        )}
       </div>
+      {has3D && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: INTRO + 0.2, duration: 1.2 }}
+          className="relative z-0 h-[30rem] w-full lg:absolute lg:inset-0 lg:h-auto"
+        >
+          <Hero3D />
+        </motion.div>
+      )}
       <a href="#about" aria-label="Scroll down" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 animate-bounce text-muted md:block">
         <ArrowDown size={20} />
       </a>
