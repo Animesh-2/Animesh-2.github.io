@@ -16,28 +16,33 @@ export function Contact() {
 
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
 
-  // Delivered straight to the inbox by FormSubmit: no login, no mail app on the visitor's side.
+  // Delivered straight to the inbox: no login, no mail app on the visitor's side.
+  // Uses Web3Forms when profile.web3formsKey is set, otherwise falls back to FormSubmit.
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const f = new FormData(form);
     if (f.get("_honey")) return; // bots fill the hidden field
     setStatus("sending");
+
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000); // never spin forever
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: f.get("name"),
-          email: f.get("email"),
-          subject: f.get("subject"),
-          message: f.get("message"),
-          _subject: `Portfolio: ${f.get("subject")}`,
-          _replyto: f.get("email"),
-          _template: "table",
-          _captcha: "false",
-        }),
-      });
+      const key = profile.web3formsKey;
+      const fields = { name: f.get("name"), email: f.get("email"), subject: f.get("subject"), message: f.get("message") };
+      const res = key
+        ? await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ access_key: key, ...fields, from_name: "Portfolio contact form", subject: `Portfolio: ${fields.subject}` }),
+            signal: ctrl.signal,
+          })
+        : await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({ ...fields, _subject: `Portfolio: ${fields.subject}`, _replyto: fields.email, _template: "table", _captcha: "false" }),
+            signal: ctrl.signal,
+          });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === "false" || data.success === false) throw new Error("send failed");
       setStatus("sent");
@@ -45,6 +50,8 @@ export function Contact() {
       confetti();
     } catch {
       setStatus("error");
+    } finally {
+      clearTimeout(timer);
     }
   };
 

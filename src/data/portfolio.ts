@@ -13,6 +13,8 @@ export const profile = {
     "A full-stack developer with a relentless passion for crafting innovative and robust digital solutions. With a keen eye for detail and a knack for problem-solving, I thrive in the dynamic world of web development.",
   phone: "+91 7905430027",
   email: "animeshsingrol@gmail.com",
+  // Free key from https://web3forms.com (enter your email, key arrives instantly). Public by design. Empty = use FormSubmit.
+  web3formsKey: "",
   location: "Bengaluru, Karnataka",
   hometown: "Prayagraj, Uttar Pradesh",
   github: "https://github.com/Animesh-2",
