@@ -1,206 +1,152 @@
 "use client";
-import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { profile } from "@/data/portfolio";
-import { INTRO } from "@/lib/fx";
+import { INTRO, emit } from "@/lib/fx";
 import { Github, Linkedin } from "./Brand";
 
+function useTyping(words: string[]) {
+  const [text, setText] = useState("");
+  useEffect(() => {
+    let w = 0, i = 0, del = false;
+    let t: ReturnType<typeof setTimeout>;
+    const tick = () => {
+      const word = words[w];
+      i += del ? -1 : 1;
+      setText(word.slice(0, i));
+      let delay = del ? 35 : 80;
+      if (!del && i === word.length) { del = true; delay = 1400; }
+      else if (del && i === 0) { del = false; w = (w + 1) % words.length; delay = 300; }
+      t = setTimeout(tick, delay);
+    };
+    t = setTimeout(tick, INTRO * 1000 + 400);
+    return () => clearTimeout(t);
+  }, [words]);
+  return text;
+}
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 5) return "Burning the midnight oil";
+  if (h < 12) return "Good morning";
+  if (h < 17) return "Good afternoon";
+  if (h < 21) return "Good evening";
+  return "Night owl detected 🦉";
+}
 const noop = () => () => {};
-const ROLES = ["Full Stack Developer", "Product Builder", "AI-Native Developer", "Problem Solver"];
 
-/** Rolling role: each word slides up out of a clipped line. */
-function RollingRole() {
-  const [i, setI] = useState(0);
-  useEffect(() => {
-    const id = setInterval(() => setI((v) => (v + 1) % ROLES.length), 2400);
-    return () => clearInterval(id);
-  }, []);
+function Magnetic({ children }: { children: React.ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 });
+  const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 15 });
   return (
-    <span className="relative block h-[1.25em] overflow-hidden">
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.span
-          key={ROLES[i]}
-          initial={{ y: "100%", opacity: 0 }}
-          animate={{ y: "0%", opacity: 1 }}
-          exit={{ y: "-100%", opacity: 0 }}
-          transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          className="block whitespace-nowrap"
-        >
-          {ROLES[i]}
-        </motion.span>
-      </AnimatePresence>
-    </span>
-  );
-}
-
-const FADE = "radial-gradient(ellipse 62% 72% at 50% 46%, #000 38%, transparent 78%)";
-const SPOT = "radial-gradient(circle var(--r, 0px) at var(--x, 50%) var(--y, 40%), #000 0%, #000 55%, transparent 100%)";
-
-/**
- * Portrait that sits in the dark. A spotlight follows the cursor and reveals the
- * real photo underneath. On touch screens the light drifts around by itself.
- */
-function RevealPortrait() {
-  const box = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const el = box.current!;
-    const coarse = matchMedia("(hover: none)").matches;
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    let x = 0.5, y = 0.4, r = coarse ? 0.24 : 0;
-    let tx = x, ty = y, tr = r;
-    let inside = false, raf = 0, running = false, last = performance.now();
-
-    const draw = () => {
-      el.style.setProperty("--x", `${(x * 100).toFixed(2)}%`);
-      el.style.setProperty("--y", `${(y * 100).toFixed(2)}%`);
-      el.style.setProperty("--r", `${(r * el.offsetWidth).toFixed(1)}px`);
-    };
-    const loop = (now: number) => {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (coarse && !inside) {
-        const t = now / 1000;
-        tx = 0.5 + Math.sin(t * 0.7) * 0.2;
-        ty = 0.4 + Math.sin(t * 1.1) * 0.12;
-      }
-      x += (tx - x) * (1 - Math.exp(-dt * 9));
-      y += (ty - y) * (1 - Math.exp(-dt * 9));
-      r += (tr - r) * (1 - Math.exp(-dt * 6));
-      draw();
-      raf = requestAnimationFrame(loop);
-    };
-    const start = () => { if (!running) { running = true; last = performance.now(); raf = requestAnimationFrame(loop); } };
-    const stop = () => { running = false; cancelAnimationFrame(raf); };
-
-    const move = (e: PointerEvent) => {
-      const b = el.getBoundingClientRect();
-      tx = (e.clientX - b.left) / b.width;
-      ty = (e.clientY - b.top) / b.height;
-      inside = true;
-      tr = 0.24;
-    };
-    const leave = () => { inside = false; if (!coarse) tr = 0; };
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerdown", move);
-    el.addEventListener("pointerleave", leave);
-    el.addEventListener("pointerup", leave);
-
-    let io: IntersectionObserver | undefined;
-    if (reduce) { r = 0.24; draw(); }
-    else {
-      io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()));
-      io.observe(el);
-    }
-    draw();
-    return () => {
-      stop(); io?.disconnect();
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerdown", move);
-      el.removeEventListener("pointerleave", leave);
-      el.removeEventListener("pointerup", leave);
-    };
-  }, []);
-
-  return (
-    <div
-      ref={box}
-      className="relative mx-auto aspect-[4/5] w-[min(94vw,calc(70vh*0.8))] select-none"
-      style={{ WebkitMaskImage: FADE, maskImage: FADE }}
+    <motion.div
+      ref={ref}
+      style={{ x, y }}
+      onMouseMove={(e) => {
+        const r = ref.current!.getBoundingClientRect();
+        x.set((e.clientX - r.left - r.width / 2) * 0.3);
+        y.set((e.clientY - r.top - r.height / 2) * 0.3);
+      }}
+      onMouseLeave={() => { x.set(0); y.set(0); }}
     >
-      {/* in the dark: moody, almost lost */}
-      <Image
-        src="/images/profile.jpg"
-        alt="Animesh Singh"
-        fill
-        priority
-        sizes="(max-width: 768px) 94vw, 560px"
-        className="object-cover object-top grayscale brightness-[0.5] contrast-[1.3]"
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(100deg,color-mix(in_srgb,var(--a1)_38%,transparent),transparent_38%,transparent_62%,color-mix(in_srgb,var(--a1)_26%,transparent))] mix-blend-soft-light" />
-
-      {/* under the light: the real photo */}
-      <div className="absolute inset-0" style={{ WebkitMaskImage: SPOT, maskImage: SPOT }}>
-        <Image
-          src="/images/profile.jpg"
-          alt=""
-          aria-hidden
-          fill
-          sizes="(max-width: 768px) 94vw, 560px"
-          className="object-cover object-top"
-        />
-      </div>
-    </div>
+      {children}
+    </motion.div>
   );
 }
 
-const rise = (i: number) => ({
-  initial: { opacity: 0, y: 28 },
-  animate: { opacity: 1, y: 0 },
-  transition: { delay: INTRO + 0.1 + i * 0.12, duration: 0.9, ease: [0.16, 1, 0.3, 1] as const },
-});
+const GlassHero = dynamic(() => import("./GlassHero"), { ssr: false });
+
+let webglOk: boolean | undefined;
+function canWebGL() {
+  if (webglOk !== undefined) return webglOk;
+  try {
+    const c = document.createElement("canvas");
+    webglOk = !!(c.getContext("webgl2") || c.getContext("webgl")) && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch {
+    webglOk = false;
+  }
+  return webglOk;
+}
 
 export function Hero() {
-  const touch = useSyncExternalStore(noop, () => matchMedia("(hover: none)").matches, () => false);
+  const text = useTyping(profile.roles);
+  const hello = useSyncExternalStore(noop, greeting, () => "Hi");
+  const has3D = useSyncExternalStore(noop, canWebGL, () => true);
+  const ref = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const y = useTransform(scrollYProgress, [0, 1], [0, -60]);
+  const fade = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
 
   return (
-    <section id="home" className="noise relative flex min-h-screen flex-col items-center overflow-hidden pt-28">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-1/2 top-[45%] h-[42rem] w-[42rem] max-w-[120vw] -translate-x-1/2 rounded-full bg-a1 opacity-[0.07] blur-[140px]" />
-      </div>
+    <section ref={ref} id="home" className="noise relative min-h-screen overflow-hidden">
+      <h1 className="sr-only">Animesh Singh: I build web apps that feel alive</h1>
 
-      {/* heading */}
-      <div className="wrap relative z-20 -mb-10 text-center sm:-mb-14">
-        <motion.h1 {...rise(0)} className="text-[clamp(2.3rem,6.4vw,5.6rem)] leading-[1.05] tracking-[-0.045em]">
-          <span className="font-light">Hi, I&apos;m </span>
-          <span className="font-semibold">Animesh Singh</span>
-        </motion.h1>
-        <motion.div {...rise(1)} className="mt-2 text-[clamp(1.3rem,3.4vw,2.9rem)] font-bold tracking-[-0.03em] text-a1">
-          <RollingRole />
+      {has3D ? (
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: INTRO - 0.3, duration: 1 }} className="absolute inset-0 -z-0">
+          <GlassHero />
         </motion.div>
-      </div>
+      ) : (
+        <div className="absolute inset-0 grid place-items-center">
+          <p aria-hidden className="text-center text-[clamp(2.6rem,8vw,8rem)] font-semibold leading-[0.98] tracking-[-0.055em]">I build web apps<br />that feel alive.</p>
+        </div>
+      )}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-bg to-transparent" />
 
-      {/* portrait */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.96 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: INTRO, duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 mt-auto w-full"
-      >
-        <RevealPortrait />
-      </motion.div>
-
-      {/* bottom bar */}
-      <div className="absolute inset-x-0 bottom-6 z-20">
-        <div className="wrap flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <motion.div {...rise(3)} className="flex flex-wrap items-center gap-2.5">
-            <a
-              href="#contact"
-              className="group flex items-center gap-2 rounded-full bg-a2 py-3 pl-6 pr-5 font-semibold text-on transition hover:shadow-[0_0_44px_-8px_var(--a1)]"
+      <motion.div style={{ y, opacity: fade }} className="wrap relative z-10 flex min-h-screen flex-col justify-end pb-10 pt-28">
+        <div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <div className="max-w-xl">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: INTRO + 0.6 }}
+              className="flex items-center gap-3"
             >
-              Contact me <ArrowRight size={16} className="transition group-hover:translate-x-1" />
-            </a>
-            <a href="/resume.pdf" download className="flex items-center gap-2 rounded-full glass px-5 py-3 font-medium transition hover:border-a1 hover:text-a1">
-              <Download size={15} /> Resume
-            </a>
+              <span className="relative h-11 w-11 overflow-hidden rounded-full ring-1 ring-line">
+                <Image src="/images/profile.jpg" alt="Animesh Singh" fill priority sizes="44px" className="object-cover object-[50%_20%] grayscale" />
+              </span>
+              <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted">{hello}, I&apos;m <span className="text-fg">Animesh Singh</span></span>
+            </motion.div>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: INTRO + 0.75 }}
+              className="mt-5 h-9 font-mono text-xl text-fg sm:text-2xl"
+            >
+              <span className="text-a1">/</span> <span className="caret">{text}</span>
+            </motion.p>
+            <motion.p
+              initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: INTRO + 0.9 }}
+              className="mt-2 text-base leading-relaxed text-muted sm:text-lg"
+            >
+              Pixel-perfect interfaces, real-time backends, and AI in the loop. Fast to load, polished to the last detail.
+            </motion.p>
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: INTRO + 1.05 }}
+            className="flex flex-wrap items-center gap-3"
+          >
+            <Magnetic>
+              <a
+                href="#projects"
+                className="group flex items-center gap-3 rounded-full bg-a2 py-2 pl-7 pr-2 font-semibold text-on transition hover:shadow-[0_0_50px_-8px_var(--a1)]"
+              >
+                See my work
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-[var(--on)] text-a2 transition group-hover:rotate-[-45deg]">
+                  <ArrowRight size={18} />
+                </span>
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <button onClick={() => emit("confetti")} className="rounded-full glass px-7 py-[0.95rem] font-medium transition hover:border-a1 hover:text-a1">
+                Surprise me
+              </button>
+            </Magnetic>
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="grid h-12 w-12 place-items-center rounded-full glass transition hover:-translate-y-1 hover:border-a1 hover:text-a1"><Github size={18} /></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="grid h-12 w-12 place-items-center rounded-full glass transition hover:-translate-y-1 hover:border-a1 hover:text-a1"><Linkedin size={18} /></a>
           </motion.div>
-
-          <motion.div {...rise(4)} className="hidden self-end sm:block">
-            <span className="relative block px-5 py-2.5 font-mono text-sm">
-              <i className="absolute left-0 top-0 h-3 w-3 border-l-2 border-t-2 border-fg" />
-              <i className="absolute right-0 top-0 h-3 w-3 border-r-2 border-t-2 border-fg" />
-              <i className="absolute bottom-0 left-0 h-3 w-3 border-b-2 border-l-2 border-fg" />
-              <i className="absolute bottom-0 right-0 h-3 w-3 border-b-2 border-r-2 border-fg" />
-              {touch ? "Touch to reveal" : "Hover to reveal"}
-            </span>
-          </motion.div>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }
