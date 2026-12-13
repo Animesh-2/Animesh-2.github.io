@@ -111,7 +111,7 @@ function Magnetic({ children }: { children: React.ReactNode }) {
   );
 }
 
-const ORBIT = [skills[3], skills[4], skills[5], skills[7], skills[6]];
+const ORBIT = ["React", "Next.js", "Node.js", "PostgreSQL", "Claude Code"].map((n) => skills.find((s) => s.name === n)!);
 
 function PhotoOrbit() {
   const mx = useMotionValue(0), my = useMotionValue(0);

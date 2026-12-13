@@ -7,6 +7,7 @@ const LINES: Seg[][] = [
   [["const ", "text-a3"], ["animesh ", "text-a2"], ["= {", ""]],
   [["  role", "text-a2"], [": ", ""], ['"Full Stack Dev"', "text-green-500"], [",", ""]],
   [["  stack", "text-a2"], [": ", ""], ['["React", "Node", "Mongo"]', "text-green-500"], [",", ""]],
+  [["  ai", "text-a2"], [": ", ""], ['["Claude Code", "Antigravity"]', "text-green-500"], [",", ""]],
   [["  chai", "text-a2"], [": ", ""], ["Infinity", "text-a3"], [",", ""]],
   [["  status", "text-a2"], [": ", ""], ['"building cool stuff"', "text-green-500"], [",", ""]],
   [["};", ""]],
@@ -39,7 +40,7 @@ export function CodeCard() {
   }, []);
 
   return (
-    <div className="absolute -bottom-6 -left-4 z-20 hidden w-[19.5rem] animate-[float_7s_ease-in-out_infinite_reverse] md:block lg:-left-16" aria-hidden>
+    <div className="absolute -bottom-20 -left-4 z-20 hidden w-[19rem] animate-[float_7s_ease-in-out_infinite_reverse] md:block lg:-left-44" aria-hidden>
       <div className="overflow-hidden rounded-2xl border border-line bg-[color-mix(in_srgb,var(--bg)_92%,transparent)] shadow-2xl shadow-a1/30 backdrop-blur-xl">
         <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
           <span className="h-2.5 w-2.5 rounded-full bg-red-400" />
@@ -47,7 +48,7 @@ export function CodeCard() {
           <span className="h-2.5 w-2.5 rounded-full bg-green-400" />
           <span className="ml-2 font-mono text-[11px] text-muted">animesh.ts</span>
         </div>
-        <pre className="min-h-[10.5rem] px-4 py-3 font-mono text-[12px] leading-6">
+        <pre className="min-h-[12rem] px-4 py-3 font-mono text-[12px] leading-6">
           {LINES.map((line, li) => {
             const out = typed(line, t - START[li]);
             return <div key={li}>{out.length ? out : "\u00A0"}</div>;

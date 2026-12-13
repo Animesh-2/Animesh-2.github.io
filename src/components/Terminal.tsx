@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { certificate, journey, profile, projects, skills } from "@/data/portfolio";
+import { experience, profile, projects, skillGroups } from "@/data/portfolio";
 import { emit, scrollToId, toggleTheme } from "@/lib/fx";
 import { Reveal, SectionTitle } from "./Reveal";
 
@@ -12,7 +12,6 @@ const HELP = [
   "  skills      what I work with",
   "  projects    things I've built",
   "  experience  where I've worked",
-  "  education   where I've studied",
   "  contact     how to reach me",
   "  resume      download my resume",
   "  theme       toggle dark / light",
@@ -31,10 +30,9 @@ function run(cmd: string): string[] | "clear" {
     case "": return [];
     case "help": case "ls": return HELP;
     case "whoami": case "about": return [`${profile.name}, full-stack developer based in ${profile.location}, originally from ${profile.hometown}.`, profile.intro];
-    case "skills": return [skills.map((s) => s.name).join("  ·  ")];
+    case "skills": return skillGroups.map((g) => `${g.cat.padEnd(20)} ${g.items.map((i) => i.name).join(" · ")}`);
     case "projects": return projects.map((p) => `▸ ${p.title} [${p.stack.join(", ")}]`);
-    case "experience": case "work": return journey.filter((j) => j.kind === "work").flatMap((j) => [`▸ ${j.title} @ ${j.org} (${j.period})`, ...(j.points ?? []).map((p) => `   - ${p}`)]);
-    case "education": case "edu": return [...journey.filter((j) => j.kind === "edu").map((j) => `▸ ${j.title}, ${j.org} (${j.period})`), `★ Certificate: ${certificate.title}, ${certificate.issuer}`];
+    case "experience": case "work": return [`▸ ${experience.title} @ ${experience.org} (${experience.period})`, ...experience.points.map((p) => `   - ${p}`)];
     case "contact": return [`email   ${profile.email}`, `phone   ${profile.phone}`, `github  ${profile.github}`];
     case "resume": window.open("/resume.pdf", "_blank"); return ["Opening resume…"];
     case "theme": return [`Switched to ${toggleTheme()} mode.`];
@@ -96,7 +94,7 @@ export function Terminal() {
   return (
     <section id="terminal" className="py-28 lg:py-40">
       <div className="wrap">
-        <SectionTitle num="05" eyebrow="playground" title="Talk to my terminal" />
+        <SectionTitle num="04" eyebrow="playground" title="Talk to my terminal" />
         <Reveal>
           <div className="overflow-hidden rounded-2xl glass shadow-2xl" onClick={() => input.current?.focus()}>
             <div className="flex items-center gap-2 border-b border-line px-4 py-3">

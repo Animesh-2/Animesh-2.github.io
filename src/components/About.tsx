@@ -1,9 +1,9 @@
 "use client";
 import { animate, motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { MapPin } from "lucide-react";
+import { Briefcase, MapPin } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { profile, projects, skills } from "@/data/portfolio";
+import { experience, profile, projects, skills } from "@/data/portfolio";
 import { Reveal, SectionTitle } from "./Reveal";
 import { ScrollWords } from "./ScrollText";
 
@@ -77,6 +77,16 @@ export function About() {
                     <div className="mt-2 text-xs text-muted">{s.label}</div>
                   </div>
                 ))}
+              </div>
+              <div className="glass mt-6 flex gap-4 rounded-3xl p-6 transition duration-300 hover:border-a1">
+                <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-a1 to-a2 text-white"><Briefcase size={20} /></span>
+                <div>
+                  <p className="font-mono text-xs text-muted">{experience.period}</p>
+                  <p className="text-lg font-bold">{experience.title} <span className="text-a2">@ {experience.org}</span></p>
+                  <ul className="mt-2 space-y-1 text-sm text-muted">
+                    {experience.points.map((t) => <li key={t} className="flex gap-2"><span className="text-a1">▸</span>{t}</li>)}
+                  </ul>
+                </div>
               </div>
             </Reveal>
           </div>

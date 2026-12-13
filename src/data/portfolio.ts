@@ -19,48 +19,44 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/animesh-singh97/",
 };
 
-export const skills = [
-  { name: "Java", img: "/images/java.png" },
-  { name: "HTML5", img: "/images/html-5.png" },
-  { name: "CSS3", img: "/images/css-3.png" },
-  { name: "JavaScript", img: "/images/js.png" },
-  { name: "React", img: "/images/physics.png" },
-  { name: "Node.js", img: "/images/nodejs.png" },
-  { name: "Express", img: "/images/express.png" },
-  { name: "MongoDB", img: "/images/mongodb.png" },
-  { name: "VS Code", img: "/images/visual-studio.png" },
-  { name: "GitHub", img: "/images/github.png" },
+export type Skill = { name: string; img: string; cat: string };
+
+export const skills: Skill[] = [
+  { name: "HTML5", img: "/images/html-5.png", cat: "Frontend" },
+  { name: "CSS3", img: "/images/css-3.png", cat: "Frontend" },
+  { name: "JavaScript", img: "/images/js.png", cat: "Frontend" },
+  { name: "React", img: "/images/physics.png", cat: "Frontend" },
+  { name: "Next.js", img: "/images/nextjs.png", cat: "Frontend" },
+  { name: "Tailwind CSS", img: "/images/tailwind.png", cat: "Frontend" },
+  { name: "Redux", img: "/images/redux.png", cat: "Frontend" },
+  { name: "Node.js", img: "/images/nodejs.png", cat: "Backend & Databases" },
+  { name: "Express", img: "/images/express.png", cat: "Backend & Databases" },
+  { name: "MongoDB", img: "/images/mongodb.png", cat: "Backend & Databases" },
+  { name: "PostgreSQL", img: "/images/postgresql.png", cat: "Backend & Databases" },
+  { name: "Java", img: "/images/java.png", cat: "Backend & Databases" },
+  { name: "Claude Code", img: "/images/claude-code.png", cat: "AI & Dev Tools" },
+  { name: "Antigravity", img: "/images/antigravity.png", cat: "AI & Dev Tools" },
+  { name: "VS Code", img: "/images/visual-studio.png", cat: "AI & Dev Tools" },
+  { name: "GitHub", img: "/images/github.png", cat: "AI & Dev Tools" },
 ];
 
-export const moreSkills = ["RESTful APIs", "Git", "Chakra UI", "Socket.io", "Responsive Web Design", "Generative AI"];
+export const skillGroups = ["Frontend", "Backend & Databases", "AI & Dev Tools"].map((cat) => ({
+  cat,
+  items: skills.filter((s) => s.cat === cat),
+}));
+
+export const moreSkills = ["RESTful APIs", "Git", "Chakra UI", "Socket.io", "Responsive Web Design", "Generative AI", "Vercel", "Netlify", "Render"];
 export const softSkills = ["Problem Solving", "Adaptability"];
 
-export type Milestone = {
-  kind: "work" | "edu";
-  title: string;
-  org: string;
-  period: string;
-  points?: string[];
+export const experience = {
+  title: "Part Time Interviewer",
+  org: "Masai",
+  period: "March – Present",
+  points: [
+    "Conducted technical interviews to evaluate candidate proficiency.",
+    "Provided feedback on candidate strengths and areas for development, fostering continuous learning and improvement within the team.",
+  ],
 };
-
-/** Newest first. */
-export const journey: Milestone[] = [
-  {
-    kind: "work",
-    title: "Part Time Interviewer",
-    org: "Masai",
-    period: "March – Present",
-    points: [
-      "Conducted technical interviews to evaluate candidate proficiency.",
-      "Provided feedback on candidate strengths and areas for development, fostering continuous learning and improvement within the team.",
-    ],
-  },
-  { kind: "edu", title: "Full Stack Web Development", org: "Masai", period: "Feb 2023 – Mar 2024" },
-  { kind: "edu", title: "Master of Science in Physics", org: "Prof. Rajendra Singh University, Prayagraj", period: "Jun 2021 – Aug 2023" },
-  { kind: "edu", title: "B.Tech in Mechanical Engineering", org: "SHUATS", period: "Jun 2015 – Jul 2019" },
-];
-
-export const certificate = { title: "Full Stack Web Development", issuer: "Masai" };
 
 export type Project = {
   title: string;
@@ -141,4 +137,4 @@ export const projects: Project[] = [
   },
 ];
 
-export const sections = ["home", "about", "skills", "journey", "projects", "terminal", "contact"] as const;
+export const sections = ["home", "about", "skills", "projects", "terminal", "contact"] as const;

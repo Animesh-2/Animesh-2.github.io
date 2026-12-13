@@ -1,5 +1,6 @@
 "use client";
-import { moreSkills, skills, softSkills } from "@/data/portfolio";
+import Image from "next/image";
+import { moreSkills, skillGroups, softSkills } from "@/data/portfolio";
 import { Reveal, SectionTitle } from "./Reveal";
 import { TechSphere } from "./TechSphere";
 
@@ -18,14 +19,22 @@ export function Skills() {
               Front-end with <span className="text-a2">HTML, CSS, JavaScript &amp; React</span>. Back-end with{" "}
               <span className="text-a1">Node.js, Express &amp; MongoDB</span>. Plus Java for the fundamentals.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              {skills.map((s) => (
-                <span
-                  key={s.name}
-                  className="rounded-full glass px-5 py-2.5 font-mono text-sm transition duration-300 hover:-translate-y-1 hover:border-a2 hover:text-a2"
-                >
-                  {s.name}
-                </span>
+            <div className="mt-10 space-y-6">
+              {skillGroups.map((g) => (
+                <div key={g.cat}>
+                  <p className="mb-3 font-mono text-xs text-a2">{"// "}{g.cat.toLowerCase()}</p>
+                  <div className="flex flex-wrap gap-2.5">
+                    {g.items.map((s) => (
+                      <span
+                        key={s.name}
+                        className="flex items-center gap-2 rounded-full glass py-1.5 pl-2 pr-4 text-sm transition duration-300 hover:-translate-y-1 hover:border-a2 hover:text-a2"
+                      >
+                        <Image src={s.img} alt="" width={22} height={22} className="h-[22px] w-[22px] rounded-full" />
+                        {s.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">

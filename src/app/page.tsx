@@ -7,7 +7,6 @@ import { CustomCursor } from "@/components/CustomCursor";
 import { CursorGlow, EasterEggs, MatrixRain, ScrollProgress } from "@/components/Effects";
 import { GithubLive } from "@/components/GithubLive";
 import { Hero } from "@/components/Hero";
-import { Journey } from "@/components/Journey";
 import { VelocityMarquee } from "@/components/Marquee";
 import { Navbar } from "@/components/Navbar";
 import { Preloader } from "@/components/Preloader";
@@ -33,7 +32,6 @@ export default function Home() {
         </div>
         <About />
         <Skills />
-        <Journey />
         <Projects />
         <div className="wrap">
           <GithubLive />

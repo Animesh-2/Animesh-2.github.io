@@ -99,7 +99,7 @@ function Horizontal() {
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <motion.div ref={track} style={{ x }} className="flex w-max items-center gap-10 px-[clamp(1.25rem,4.5vw,5rem)] pt-10">
           <div className="w-[min(36vw,32rem)] shrink-0">
-            <p className="font-mono text-sm text-a2">{"// 04. projects"}</p>
+            <p className="font-mono text-sm text-a2">{"// 03. projects"}</p>
             <h2 className="mt-3 text-[clamp(2.5rem,6vw,6rem)] font-black leading-[0.95] tracking-tighter">
               <Scramble text="Things I've built" />
             </h2>
@@ -123,7 +123,7 @@ function Horizontal() {
 function Stacked() {
   return (
     <div className="wrap py-24">
-      <SectionTitle num="04" eyebrow="projects" title="Things I've built" />
+      <SectionTitle num="03" eyebrow="projects" title="Things I've built" />
       <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((p, i) => <Card key={p.title} p={p} n={i + 1} />)}
       </div>
