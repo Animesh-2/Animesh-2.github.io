@@ -14,7 +14,7 @@ export const profile = {
   phone: "+91 7905430027",
   email: "animeshsingrol@gmail.com",
   // Free key from https://web3forms.com (enter your email, key arrives instantly). Public by design. Empty = use FormSubmit.
-  web3formsKey: "",
+  web3formsKey: "a9d3ebd1-5c73-4aa6-b935-79e0d8d159a9",
   // FormSubmit random-string alias (hides the email address in the form endpoint).
   formSubmitId: "a01bab43038692f462a1ea57db29c005",
   location: "Bengaluru, Karnataka",
