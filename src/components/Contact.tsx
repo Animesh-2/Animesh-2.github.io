@@ -37,7 +37,7 @@ export function Contact() {
             body: JSON.stringify({ access_key: key, ...fields, from_name: "Portfolio contact form", subject: `Portfolio: ${fields.subject}` }),
             signal: ctrl.signal,
           })
-        : await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        : await fetch(`https://formsubmit.co/ajax/${profile.formSubmitId}`, {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({ ...fields, _subject: `Portfolio: ${fields.subject}`, _replyto: fields.email, _template: "table", _captcha: "false" }),
