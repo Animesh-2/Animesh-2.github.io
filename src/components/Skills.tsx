@@ -1,5 +1,5 @@
 "use client";
-import { skills } from "@/data/portfolio";
+import { moreSkills, skills, softSkills } from "@/data/portfolio";
 import { Reveal, SectionTitle } from "./Reveal";
 import { TechSphere } from "./TechSphere";
 
@@ -27,6 +27,24 @@ export function Skills() {
                   {s.name}
                 </span>
               ))}
+            </div>
+            <div className="mt-8 grid gap-6 sm:grid-cols-2">
+              <div>
+                <p className="mb-3 font-mono text-xs text-a2">{"// also comfortable with"}</p>
+                <div className="flex flex-wrap gap-2">
+                  {moreSkills.map((s) => (
+                    <span key={s} className="rounded-full border border-line px-3 py-1 text-sm text-muted transition hover:border-a1 hover:text-fg">{s}</span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <p className="mb-3 font-mono text-xs text-a3">{"// soft skills"}</p>
+                <div className="flex flex-wrap gap-2">
+                  {softSkills.map((s) => (
+                    <span key={s} className="rounded-full bg-gradient-to-r from-a1/20 to-a3/20 px-3 py-1 text-sm">{s}</span>
+                  ))}
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>

@@ -6,9 +6,11 @@ export const profile = {
     "Problem Solver",
     "Coffee → Code Converter",
   ],
+  summary:
+    "Accomplished Full Stack Web Developer skilled in JavaScript and the MERN stack. Expert in server-side APIs, database optimization, and frontend-backend integration. Strong problem-solving skills, adept in generative AI, and quick to learn new technologies.",
   intro:
     "A full-stack developer with a relentless passion for crafting innovative and robust digital solutions. With a keen eye for detail and a knack for problem-solving, I thrive in the dynamic world of web development.",
-  phone: "7905430027",
+  phone: "+91 7905430027",
   email: "animeshsingrol@gmail.com",
   location: "Bengaluru, Karnataka",
   hometown: "Prayagraj, Uttar Pradesh",
@@ -30,6 +32,36 @@ export const skills = [
   { name: "GitHub", img: "/images/github.png" },
 ];
 
+export const moreSkills = ["RESTful APIs", "Git", "Chakra UI", "Socket.io", "Responsive Web Design", "Generative AI"];
+export const softSkills = ["Problem Solving", "Adaptability"];
+
+export type Milestone = {
+  kind: "work" | "edu";
+  title: string;
+  org: string;
+  period: string;
+  points?: string[];
+};
+
+/** Newest first. */
+export const journey: Milestone[] = [
+  {
+    kind: "work",
+    title: "Part Time Interviewer",
+    org: "Masai",
+    period: "March – Present",
+    points: [
+      "Conducted technical interviews to evaluate candidate proficiency.",
+      "Provided feedback on candidate strengths and areas for development, fostering continuous learning and improvement within the team.",
+    ],
+  },
+  { kind: "edu", title: "Full Stack Web Development", org: "Masai", period: "Feb 2023 – Mar 2024" },
+  { kind: "edu", title: "Master of Science in Physics", org: "Prof. Rajendra Singh University, Prayagraj", period: "Jun 2021 – Aug 2023" },
+  { kind: "edu", title: "B.Tech in Mechanical Engineering", org: "SHUATS", period: "Jun 2015 – Jul 2019" },
+];
+
+export const certificate = { title: "Full Stack Web Development", issuer: "Masai" };
+
 export type Project = {
   title: string;
   desc: string;
@@ -39,6 +71,7 @@ export type Project = {
   stack: string[];
   github: string;
   live: string;
+  points?: string[];
 };
 
 export const projects: Project[] = [
@@ -48,7 +81,14 @@ export const projects: Project[] = [
     img: "/images/WhatsApp.png",
     w: 990,
     h: 605,
-    stack: ["React", "Node", "Express", "MongoDB", "Socket.io"],
+    stack: ["JavaScript", "React", "Node.js", "Express.js", "MongoDB", "Socket.io"],
+    points: [
+      "Developed a real-time messaging application using React for the front end and Node.js & Express.js for the back end.",
+      "Implemented WebSocket communication via Socket.io for instant message updates.",
+      "Integrated MongoDB for efficient data storage and retrieval of user messages and status.",
+      "Designed a user-friendly interface with clear online indications and smooth chat experience.",
+      "Conducted comprehensive testing to ensure real-time data synchronization and application reliability.",
+    ],
     github: "https://github.com/Animesh-2/chat-app",
     live: "https://whatsapp-6up1.onrender.com/signup",
   },
@@ -58,7 +98,14 @@ export const projects: Project[] = [
     img: "/images/Shopcart.png",
     w: 1343,
     h: 553,
-    stack: ["React", "Redux", "Express"],
+    stack: ["React", "Chakra UI", "JavaScript", "Responsive Web Design"],
+    points: [
+      "Built a full-featured e-commerce website utilizing React and Chakra UI for a responsive, engaging UI.",
+      "Developed complex functionalities including adding to cart, reviewing selections, and secure checkout process.",
+      "Enforced responsive web design to ensure seamless user experience across various devices.",
+      "Integrated various categories and product filters to enhance user search and browsing experience.",
+      "Tested rigorously to ensure smooth shopping experience and compatibility across different browsers.",
+    ],
     github: "https://github.com/DivYam062/eCommercebenevolent-boot",
     live: "https://e-commercebenevolent-boot.vercel.app/",
   },
@@ -94,4 +141,4 @@ export const projects: Project[] = [
   },
 ];
 
-export const sections = ["home", "about", "skills", "projects", "terminal", "contact"] as const;
+export const sections = ["home", "about", "skills", "journey", "projects", "terminal", "contact"] as const;

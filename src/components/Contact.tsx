@@ -34,7 +34,7 @@ export function Contact() {
   return (
     <section id="contact" className="py-28 lg:py-40">
       <div className="wrap">
-        <SectionTitle num="05" eyebrow="contact" title="Let's build something together" />
+        <SectionTitle num="06" eyebrow="contact" title="Let's build something together" />
         <div className="grid gap-10 md:grid-cols-2">
           <Reveal>
             <p className="text-lg text-muted">

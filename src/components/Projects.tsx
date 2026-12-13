@@ -32,10 +32,30 @@ function Card({ p, n, big }: { p: Project; n: number; big?: boolean }) {
         </span>
         <div className="relative overflow-hidden rounded-2xl ring-1 ring-line">
           <Image src={p.img} alt={p.title} width={p.w} height={p.h} className="aspect-[16/9] w-full object-cover object-top transition duration-700 group-hover:scale-110" />
+          {big && p.points && (
+            <div className="absolute inset-0 overflow-y-auto bg-[color-mix(in_srgb,var(--bg)_93%,transparent)] p-5 opacity-0 backdrop-blur-md transition duration-300 group-hover:opacity-100">
+              <p className="mb-2 font-mono text-xs text-a2">{"// what I built"}</p>
+              <ul className="space-y-1.5 text-[13px] leading-snug text-muted">
+                {p.points.map((t) => (
+                  <li key={t} className="flex gap-2"><span className="text-a1">▸</span>{t}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {big && p.points && (
+            <span className="pointer-events-none absolute bottom-2 left-2 rounded-full glass px-3 py-1 font-mono text-[11px] transition group-hover:opacity-0">hover for details ↗</span>
+          )}
         </div>
         <div className="relative px-1 pb-1 pt-5" style={{ transform: "translateZ(30px)" }}>
           <h3 className="text-2xl font-black tracking-tight sm:text-3xl">{p.title}</h3>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted sm:text-base">{p.desc}</p>
+          {!big && p.points && (
+            <ul className="mt-3 space-y-1 text-xs leading-snug text-muted">
+              {p.points.slice(0, 3).map((t) => (
+                <li key={t} className="flex gap-2"><span className="text-a1">▸</span>{t}</li>
+              ))}
+            </ul>
+          )}
           <div className="mt-4 flex flex-wrap gap-2">
             {p.stack.map((s) => (
               <span key={s} className="rounded-full border border-line px-3 py-1 font-mono text-xs text-a2">{s}</span>
@@ -79,7 +99,7 @@ function Horizontal() {
       <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
         <motion.div ref={track} style={{ x }} className="flex w-max items-center gap-10 px-[clamp(1.25rem,4.5vw,5rem)] pt-10">
           <div className="w-[min(36vw,32rem)] shrink-0">
-            <p className="font-mono text-sm text-a2">{"// 03. projects"}</p>
+            <p className="font-mono text-sm text-a2">{"// 04. projects"}</p>
             <h2 className="mt-3 text-[clamp(2.5rem,6vw,6rem)] font-black leading-[0.95] tracking-tighter">
               <Scramble text="Things I've built" />
             </h2>
@@ -103,7 +123,7 @@ function Horizontal() {
 function Stacked() {
   return (
     <div className="wrap py-24">
-      <SectionTitle num="03" eyebrow="projects" title="Things I've built" />
+      <SectionTitle num="04" eyebrow="projects" title="Things I've built" />
       <div className="grid gap-6 sm:grid-cols-2">
         {projects.map((p, i) => <Card key={p.title} p={p} n={i + 1} />)}
       </div>

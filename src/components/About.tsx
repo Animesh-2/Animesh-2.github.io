@@ -66,10 +66,7 @@ export function About() {
           <div>
             <ScrollWords text={profile.intro} className="text-[clamp(1.5rem,3vw,3rem)] font-semibold leading-[1.2] tracking-tight" />
             <Reveal delay={0.1}>
-              <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted">
-                I love turning ideas into products people enjoy using, whether that&apos;s a real-time chat app, an
-                e-commerce flow, or a pixel-perfect clone to sharpen my craft.
-              </p>
+              <p className="mt-8 max-w-3xl text-lg leading-relaxed text-muted">{profile.summary}</p>
               <p className="mt-5 flex items-center gap-2 text-sm text-muted">
                 <MapPin size={15} className="text-a3" /> Based in {profile.location} · originally from {profile.hometown}
               </p>
