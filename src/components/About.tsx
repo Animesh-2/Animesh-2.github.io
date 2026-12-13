@@ -71,7 +71,7 @@ export function About() {
                 e-commerce flow, or a pixel-perfect clone to sharpen my craft.
               </p>
               <p className="mt-5 flex items-center gap-2 text-sm text-muted">
-                <MapPin size={15} className="text-a3" /> Based in {profile.location}
+                <MapPin size={15} className="text-a3" /> Based in {profile.location} · originally from {profile.hometown}
               </p>
               <div className="mt-10 grid grid-cols-2 gap-4 xl:grid-cols-4">
                 {stats.map((s) => (

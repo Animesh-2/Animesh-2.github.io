@@ -26,7 +26,7 @@ export function Contact() {
   const field = "w-full rounded-xl glass px-4 py-3 outline-none transition placeholder:text-muted focus:border-a1 focus:ring-2 focus:ring-a1/30";
   const info = [
     { icon: Phone, label: "Phone", value: profile.phone, href: `tel:${profile.phone}` },
-    { icon: MapPin, label: "Location", value: profile.location },
+    { icon: MapPin, label: "Based in", value: `${profile.location} (from Prayagraj)` },
     { icon: Github, label: "GitHub", value: "Animesh-2", href: profile.github },
     { icon: Linkedin, label: "LinkedIn", value: "animesh-singh97", href: profile.linkedin },
   ];

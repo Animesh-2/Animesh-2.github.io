@@ -28,7 +28,7 @@ function run(cmd: string): string[] | "clear" {
   switch (c) {
     case "": return [];
     case "help": case "ls": return HELP;
-    case "whoami": case "about": return [`${profile.name}, full-stack developer from ${profile.location}.`, profile.intro];
+    case "whoami": case "about": return [`${profile.name}, full-stack developer based in ${profile.location}, originally from ${profile.hometown}.`, profile.intro];
     case "skills": return [skills.map((s) => s.name).join("  ·  ")];
     case "projects": return projects.map((p) => `▸ ${p.title} [${p.stack.join(", ")}]`);
     case "contact": return [`email   ${profile.email}`, `phone   ${profile.phone}`, `github  ${profile.github}`];
