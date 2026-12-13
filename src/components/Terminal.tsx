@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { experience, profile, projects, skillGroups } from "@/data/portfolio";
+import { profile, projects, skillGroups } from "@/data/portfolio";
 import { emit, scrollToId, toggleTheme } from "@/lib/fx";
 import { Reveal, SectionTitle } from "./Reveal";
 
@@ -11,7 +11,6 @@ const HELP = [
   "  about       who am I?",
   "  skills      what I work with",
   "  projects    things I've built",
-  "  experience  where I've worked",
   "  contact     how to reach me",
   "  resume      download my resume",
   "  theme       toggle dark / light",
@@ -32,7 +31,6 @@ function run(cmd: string): string[] | "clear" {
     case "whoami": case "about": return [`${profile.name}, full-stack developer based in ${profile.location}, originally from ${profile.hometown}.`, profile.intro];
     case "skills": return skillGroups.map((g) => `${g.cat.padEnd(20)} ${g.items.map((i) => i.name).join(" · ")}`);
     case "projects": return projects.map((p) => `▸ ${p.title} [${p.stack.join(", ")}]`);
-    case "experience": case "work": return [`▸ ${experience.title} @ ${experience.org} (${experience.period})`, ...experience.points.map((p) => `   - ${p}`)];
     case "contact": return [`email   ${profile.email}`, `phone   ${profile.phone}`, `github  ${profile.github}`];
     case "resume": window.open("/resume.pdf", "_blank"); return ["Opening resume…"];
     case "theme": return [`Switched to ${toggleTheme()} mode.`];

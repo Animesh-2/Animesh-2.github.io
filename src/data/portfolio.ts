@@ -27,6 +27,7 @@ export const skills: Skill[] = [
   { name: "JavaScript", img: "/images/js.png", cat: "Frontend" },
   { name: "React", img: "/images/physics.png", cat: "Frontend" },
   { name: "Next.js", img: "/images/nextjs.png", cat: "Frontend" },
+  { name: "TypeScript", img: "/images/typescript.png", cat: "Frontend" },
   { name: "Tailwind CSS", img: "/images/tailwind.png", cat: "Frontend" },
   { name: "Redux", img: "/images/redux.png", cat: "Frontend" },
   { name: "Node.js", img: "/images/nodejs.png", cat: "Backend & Databases" },
@@ -36,6 +37,10 @@ export const skills: Skill[] = [
   { name: "Java", img: "/images/java.png", cat: "Backend & Databases" },
   { name: "Claude Code", img: "/images/claude-code.png", cat: "AI & Dev Tools" },
   { name: "Antigravity", img: "/images/antigravity.png", cat: "AI & Dev Tools" },
+  { name: "Docker", img: "/images/docker.png", cat: "AI & Dev Tools" },
+  { name: "Git", img: "/images/git.png", cat: "AI & Dev Tools" },
+  { name: "Postman", img: "/images/postman.png", cat: "AI & Dev Tools" },
+  { name: "Linux", img: "/images/linux.png", cat: "AI & Dev Tools" },
   { name: "VS Code", img: "/images/visual-studio.png", cat: "AI & Dev Tools" },
   { name: "GitHub", img: "/images/github.png", cat: "AI & Dev Tools" },
 ];
@@ -45,18 +50,8 @@ export const skillGroups = ["Frontend", "Backend & Databases", "AI & Dev Tools"]
   items: skills.filter((s) => s.cat === cat),
 }));
 
-export const moreSkills = ["RESTful APIs", "Git", "Chakra UI", "Socket.io", "Responsive Web Design", "Generative AI", "Vercel", "Netlify", "Render"];
+export const moreSkills = ["RESTful APIs", "Chakra UI", "Socket.io", "Responsive Web Design", "Generative AI", "Vercel", "Netlify", "Render"];
 export const softSkills = ["Problem Solving", "Adaptability"];
-
-export const experience = {
-  title: "Part Time Interviewer",
-  org: "Masai",
-  period: "March – Present",
-  points: [
-    "Conducted technical interviews to evaluate candidate proficiency.",
-    "Provided feedback on candidate strengths and areas for development, fostering continuous learning and improvement within the team.",
-  ],
-};
 
 export type Project = {
   title: string;
