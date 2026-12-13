@@ -50,7 +50,7 @@ export function Navbar() {
         scrolled ? "glass border-x-0 border-t-0" : "border-b border-transparent"
       }`}
     >
-      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
+      <nav className="wrap flex h-16 items-center justify-between">
         <a href="#home" onClick={logoClick} className="font-mono text-lg font-bold" title="Click me 5 times 👀">
           <span className="gradient-text">&lt;animesh /&gt;</span>
         </a>

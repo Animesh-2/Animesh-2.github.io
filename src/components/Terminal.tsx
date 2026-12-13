@@ -88,9 +88,9 @@ export function Terminal() {
   };
 
   return (
-    <section id="terminal" className="px-5 py-28">
-      <div className="mx-auto max-w-4xl">
-        <SectionTitle eyebrow="04. playground" title="Talk to my terminal" />
+    <section id="terminal" className="py-28 lg:py-40">
+      <div className="wrap">
+        <SectionTitle num="04" eyebrow="playground" title="Talk to my terminal" />
         <Reveal>
           <div className="overflow-hidden rounded-2xl glass shadow-2xl" onClick={() => input.current?.focus()}>
             <div className="flex items-center gap-2 border-b border-line px-4 py-3">
@@ -99,7 +99,7 @@ export function Terminal() {
               <span className="h-3 w-3 rounded-full bg-green-400" />
               <span className="ml-3 font-mono text-xs text-muted">guest@animesh-os: ~</span>
             </div>
-            <div ref={box} className="h-80 overflow-y-auto p-5 font-mono text-sm leading-relaxed">
+            <div ref={box} className="h-96 overflow-y-auto p-5 font-mono text-sm leading-relaxed">
               {lines.map((l, i) => (
                 <div key={i} className={`whitespace-pre-wrap break-words ${l.kind === "in" ? "text-fg" : "text-muted"}`}>
                   {l.kind === "in" && <span className="text-a2">guest@animesh-os:~$ </span>}

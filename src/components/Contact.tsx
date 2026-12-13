@@ -32,9 +32,9 @@ export function Contact() {
   ];
 
   return (
-    <section id="contact" className="px-5 py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionTitle eyebrow="05. contact" title="Let's build something together" />
+    <section id="contact" className="py-28 lg:py-40">
+      <div className="wrap">
+        <SectionTitle num="05" eyebrow="contact" title="Let's build something together" />
         <div className="grid gap-10 md:grid-cols-2">
           <Reveal>
             <p className="text-lg text-muted">
@@ -92,9 +92,16 @@ export function Contact() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-line px-5 py-8 text-center text-sm text-muted">
-      Designed & built by <span className="gradient-text font-semibold">Animesh Singh</span> with Next.js · All rights reserved
-      <div className="mt-1 font-mono text-xs opacity-60">Hint: ↑ ↑ ↓ ↓ ← → ← → B A</div>
+    <footer className="relative overflow-hidden border-t border-line pt-16">
+      <div className="wrap">
+        <div className="flex flex-col items-start justify-between gap-4 text-sm text-muted sm:flex-row">
+          <span>Designed &amp; built by <span className="gradient-text font-semibold">Animesh Singh</span> with Next.js</span>
+          <span className="font-mono text-xs opacity-70">Hint: ↑ ↑ ↓ ↓ ← → ← → B A</span>
+        </div>
+      </div>
+      <div aria-hidden className="select-none whitespace-nowrap text-center text-[clamp(4rem,17.5vw,20rem)] font-black leading-[0.85] tracking-tighter">
+        <span className="text-outline opacity-25 transition-all duration-500 hover:opacity-100 hover:[-webkit-text-stroke:2px_var(--a2)]">ANIMESH</span>
+      </div>
     </footer>
   );
 }

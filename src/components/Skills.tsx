@@ -1,41 +1,36 @@
 "use client";
-import Image from "next/image";
 import { skills } from "@/data/portfolio";
-import { SectionTitle } from "./Reveal";
-
-function Row({ reverse }: { reverse?: boolean }) {
-  const items = [...skills, ...skills];
-  return (
-    <div className="marquee overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
-      <div className="marquee-track flex w-max gap-5 py-3" style={reverse ? { animationDirection: "reverse" } : undefined}>
-        {items.map((s, i) => (
-          <div
-            key={i}
-            className="group flex items-center gap-3 rounded-2xl glass px-6 py-4 transition hover:-translate-y-1 hover:border-a2"
-          >
-            <Image src={s.img} alt="" width={36} height={36} className="h-9 w-9 transition group-hover:scale-125 group-hover:rotate-6" />
-            <span className="font-medium">{s.name}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+import { Reveal, SectionTitle } from "./Reveal";
+import { TechSphere } from "./TechSphere";
 
 export function Skills() {
   return (
-    <section id="skills" className="py-28">
-      <div className="mx-auto max-w-6xl px-5">
-        <SectionTitle eyebrow="02. skills" title="My toolbox" />
+    <section id="skills" className="relative overflow-hidden py-28 lg:py-40">
+      <div className="wrap">
+        <SectionTitle num="02" eyebrow="skills" title="My toolbox" />
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <TechSphere />
+            <p className="mt-2 text-center font-mono text-xs text-muted">↑ move your mouse (or finger) over the globe to steer it</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="text-[clamp(1.25rem,2.2vw,2rem)] font-semibold leading-snug tracking-tight">
+              Front-end with <span className="text-a2">HTML, CSS, JavaScript &amp; React</span>. Back-end with{" "}
+              <span className="text-a1">Node.js, Express &amp; MongoDB</span>. Plus Java for the fundamentals.
+            </p>
+            <div className="mt-10 flex flex-wrap gap-3">
+              {skills.map((s) => (
+                <span
+                  key={s.name}
+                  className="rounded-full glass px-5 py-2.5 font-mono text-sm transition duration-300 hover:-translate-y-1 hover:border-a2 hover:text-a2"
+                >
+                  {s.name}
+                </span>
+              ))}
+            </div>
+          </Reveal>
+        </div>
       </div>
-      <div className="space-y-2">
-        <Row />
-        <Row reverse />
-      </div>
-      <p className="mx-auto mt-8 max-w-2xl px-5 text-center text-muted">
-        Front-end with HTML, CSS, JavaScript and React; back-end with Node.js, Express and MongoDB; plus Java for the
-        fundamentals. Hover a card, they&apos;re friendly.
-      </p>
     </section>
   );
 }
