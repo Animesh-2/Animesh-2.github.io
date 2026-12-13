@@ -39,19 +39,18 @@ export function Preloader() {
         <motion.div
           key="preloader"
           exit={{ y: "-100%", transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1] } }}
-          className="fixed inset-0 z-[200] flex flex-col justify-between overflow-hidden bg-[#07070d] p-6 text-white sm:p-10 [animation:pre-failsafe_.4s_7s_forwards]"
+          className="fixed inset-0 z-[200] flex flex-col justify-between overflow-hidden bg-black p-6 text-white sm:p-10 [animation:pre-failsafe_.4s_7s_forwards]"
         >
-          <div className="absolute -left-1/4 top-0 h-[60vw] w-[60vw] rounded-full bg-[#8b5cf6] opacity-25 blur-[120px]" />
-          <div className="absolute -right-1/4 bottom-0 h-[50vw] w-[50vw] rounded-full bg-[#22d3ee] opacity-20 blur-[120px]" />
+          <div className="absolute left-1/2 top-1/2 h-[50vw] w-[50vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#d9b779] opacity-[0.07] blur-[140px]" />
           <div className="relative font-mono text-sm text-white/70 sm:text-base">
             {LINES.filter(([at]) => n >= at).map(([, t]) => (
               <div key={t}>{t}</div>
             ))}
-            <span className="inline-block h-4 w-2 animate-pulse bg-[#22d3ee] align-middle" />
+            <span className="inline-block h-4 w-2 animate-pulse bg-[#d9b779] align-middle" />
           </div>
           <div className="relative flex items-end justify-between gap-6">
             <div
-              className="bg-gradient-to-r from-[#8b5cf6] via-[#22d3ee] to-[#f472b6] bg-clip-text text-[clamp(6rem,24vw,22rem)] font-black leading-[0.8] tracking-tighter text-transparent tabular-nums"
+              className="text-[clamp(6rem,24vw,22rem)] font-black leading-[0.8] tracking-tighter text-white tabular-nums"
               aria-label={`Loading ${n} percent`}
             >
               {String(n).padStart(2, "0")}
@@ -63,7 +62,7 @@ export function Preloader() {
             </div>
           </div>
           <div className="absolute inset-x-0 bottom-0 h-1 bg-white/10">
-            <div style={{ width: `${n}%` }} className="h-full bg-gradient-to-r from-[#8b5cf6] via-[#22d3ee] to-[#f472b6]" />
+            <div style={{ width: `${n}%` }} className="h-full bg-[#d9b779]" />
           </div>
         </motion.div>
       )}

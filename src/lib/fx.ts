@@ -15,7 +15,7 @@ export function on(name: FxEvent, fn: () => void) {
 
 export async function confetti() {
   const { default: c } = await import("canvas-confetti");
-  const colors = ["#8b5cf6", "#22d3ee", "#f472b6", "#facc15"];
+  const colors = ["#d9b779", "#ffffff", "#a9a9a9", "#f1e3c4"];
   c({ particleCount: 120, spread: 80, origin: { y: 0.65 }, colors });
   setTimeout(() => c({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0 }, colors }), 200);
   setTimeout(() => c({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1 }, colors }), 350);

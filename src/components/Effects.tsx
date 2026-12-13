@@ -70,7 +70,7 @@ export function EasterEggs() {
         confetti();
       }),
     ];
-    console.log("%cPsst… try ↑ ↑ ↓ ↓ ← → ← → B A", "color:#8b5cf6;font-size:14px;font-weight:bold");
+    console.log("%cPsst… try ↑ ↑ ↓ ↓ ← → ← → B A", "color:#d9b779;font-size:14px;font-weight:bold");
     return () => {
       window.removeEventListener("keydown", key);
       offs.forEach((f) => f());
@@ -111,7 +111,7 @@ export function MatrixRain() {
     const id = setInterval(() => {
       ctx.fillStyle = "rgba(0,0,0,0.08)";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.fillStyle = "#22d3ee";
+      ctx.fillStyle = "#d9b779";
       ctx.font = `${size}px monospace`;
       drops.forEach((d, i) => {
         ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * size, d * size);

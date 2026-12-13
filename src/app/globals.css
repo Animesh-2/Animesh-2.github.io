@@ -1,25 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #07070d;
-  --fg: #ececf3;
-  --muted: #8d8da6;
+  --bg: #000000;
+  --fg: #f5f5f5;
+  --muted: #8b8b8b;
   --card: rgba(255, 255, 255, 0.04);
-  --border: rgba(255, 255, 255, 0.09);
-  --a1: #8b5cf6;
-  --a2: #22d3ee;
-  --a3: #f472b6;
+  --border: rgba(255, 255, 255, 0.11);
+  --a1: #d9b779; /* champagne gold */
+  --a2: #ffffff; /* white */
+  --a3: #a9a9a9; /* silver */
+  --on: #000000; /* text on top of accent fills */
 }
 
 [data-theme="light"] {
-  --bg: #f6f6fb;
-  --fg: #14141f;
-  --muted: #5b5b76;
-  --card: rgba(20, 20, 40, 0.04);
-  --border: rgba(20, 20, 40, 0.12);
-  --a1: #7c3aed;
-  --a2: #0891b2;
-  --a3: #db2777;
+  --bg: #f6f5f1;
+  --fg: #0a0a0a;
+  --muted: #62625c;
+  --card: rgba(10, 10, 10, 0.04);
+  --border: rgba(10, 10, 10, 0.13);
+  --a1: #9a7420;
+  --a2: #0a0a0a;
+  --a3: #6b6b6b;
+  --on: #f6f5f1;
 }
 
 @theme inline {
@@ -31,6 +33,7 @@
   --color-a1: var(--a1);
   --color-a2: var(--a2);
   --color-a3: var(--a3);
+  --color-on: var(--on);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -57,7 +60,7 @@ body {
 
 ::selection {
   background: var(--a1);
-  color: #fff;
+  color: #000;
 }
 
 .gradient-text {
@@ -101,6 +104,10 @@ body {
 }
 @keyframes blink {
   50% { opacity: 0; }
+}
+@keyframes scrolldrop {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
 }
 @keyframes party {
   to { filter: hue-rotate(360deg); }

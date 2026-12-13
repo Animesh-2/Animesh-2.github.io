@@ -26,7 +26,7 @@ export function TechSphere() {
 
     let w = 0, h = 0, ax = 0.35, ay = 0, vx = 0, vy = 0.006, tvx = 0, tvy = 0.006;
     let mx = -1, my = -1, raf = 0, running = false, frame = 0;
-    let c1 = "#8b5cf6", c2 = "#22d3ee", card = "rgba(255,255,255,.06)", line = "rgba(255,255,255,.1)", fg = "#fff";
+    let c1 = "#d9b779", c2 = "#ffffff", card = "rgba(255,255,255,.06)", line = "rgba(255,255,255,.1)", fg = "#fff";
 
     const resize = () => {
       const r = canvas.getBoundingClientRect();

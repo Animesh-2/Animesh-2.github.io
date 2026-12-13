@@ -2,7 +2,7 @@ export const profile = {
   name: "Animesh Singh",
   roles: [
     "Full Stack Developer",
-    "MERN Stack Builder",
+    "Product Builder",
     "AI-Native Developer",
     "Problem Solver",
     "Coffee → Code Converter",

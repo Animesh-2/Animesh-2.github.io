@@ -19,7 +19,7 @@ export function CommandPalette() {
       ...sections.map((s) => ({ label: `Go to ${s}`, hint: "Navigate", icon: <Search size={16} />, run: () => scrollToId(s) })),
       { label: "Toggle dark / light theme", hint: "Action", icon: <Moon size={16} />, run: () => toggleTheme() },
       { label: "Download resume", hint: "Action", icon: <Download size={16} />, run: () => window.open("/resume.pdf", "_blank") },
-      { label: "Send me an email", hint: "Contact", icon: <Mail size={16} />, run: () => (location.href = `mailto:${profile.email}`) },
+      { label: "Send me a message", hint: "Contact", icon: <Mail size={16} />, run: () => scrollToId("contact") },
       { label: "Open GitHub", hint: "Link", icon: <Github size={16} />, run: () => window.open(profile.github, "_blank") },
       { label: "Open LinkedIn", hint: "Link", icon: <Linkedin size={16} />, run: () => window.open(profile.linkedin, "_blank") },
       { label: "Summon a bug 🐛 (squash it!)", hint: "Fun", icon: <Sparkles size={16} />, run: () => emit("bug") },

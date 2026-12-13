@@ -95,7 +95,7 @@ export function Navbar() {
           <a
             href="/resume.pdf"
             download
-            className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-a1 to-a2 px-4 py-2 text-sm font-medium text-white transition hover:scale-105 sm:flex"
+            className="hidden items-center gap-2 rounded-full bg-a2 px-4 py-2 text-sm font-semibold text-on transition hover:scale-105 sm:flex"
           >
             <Download size={14} /> Resume
           </a>

@@ -1,5 +1,5 @@
 "use client";
-import { Check, Copy, Mail, MapPin, Phone, Send } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, Copy, Loader2, Mail, MapPin, Phone, Send } from "lucide-react";
 import { Github, Linkedin } from "./Brand";
 import { useState } from "react";
 import { profile } from "@/data/portfolio";
@@ -14,13 +14,38 @@ export function Contact() {
     setTimeout(() => setCopied(false), 1800);
   };
 
-  const submit = (e: React.FormEvent<HTMLFormElement>) => {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  // Delivered straight to the inbox by FormSubmit: no login, no mail app on the visitor's side.
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const subject = encodeURIComponent(String(f.get("subject")));
-    const body = encodeURIComponent(`${f.get("message")}\n\n— ${f.get("name")} (${f.get("email")})`);
-    confetti();
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    if (f.get("_honey")) return; // bots fill the hidden field
+    setStatus("sending");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: f.get("name"),
+          email: f.get("email"),
+          subject: f.get("subject"),
+          message: f.get("message"),
+          _subject: `Portfolio: ${f.get("subject")}`,
+          _replyto: f.get("email"),
+          _template: "table",
+          _captcha: "false",
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === "false" || data.success === false) throw new Error("send failed");
+      setStatus("sent");
+      form.reset();
+      confetti();
+    } catch {
+      setStatus("error");
+    }
   };
 
   const field = "w-full rounded-xl glass px-4 py-3 outline-none transition placeholder:text-muted focus:border-a1 focus:ring-2 focus:ring-a1/30";
@@ -42,7 +67,7 @@ export function Contact() {
               be much appreciated.
             </p>
             <button onClick={copy} className="group mt-6 flex w-full items-center gap-4 rounded-2xl glass p-4 text-left transition hover:border-a1">
-              <span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-a1 to-a2 text-white"><Mail size={18} /></span>
+              <span className="grid h-11 w-11 place-items-center rounded-xl bg-a2 text-on"><Mail size={18} /></span>
               <span className="flex-1">
                 <span className="block text-xs text-muted">Email (click to copy)</span>
                 <span className="font-medium">{profile.email}</span>
@@ -73,15 +98,35 @@ export function Contact() {
           <Reveal delay={0.1}>
             <form onSubmit={submit} className="space-y-4 rounded-3xl glass p-6">
               <div className="grid gap-4 sm:grid-cols-2">
+                <input name="_honey" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
                 <input name="name" required placeholder="Your name" aria-label="Your name" className={field} />
                 <input name="email" type="email" required placeholder="Your email" aria-label="Your email" className={field} />
               </div>
               <input name="subject" required placeholder="Subject" aria-label="Subject" className={field} />
               <textarea name="message" required rows={5} placeholder="Say hello 👋" aria-label="Message" className={field} />
-              <button type="submit" className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-a1 via-a2 to-a3 bg-[length:200%_auto] px-6 py-3 font-medium text-white transition-all hover:bg-right">
-                Send message <Send size={16} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+              <button
+                type="submit"
+                disabled={status === "sending"}
+                className="group flex w-full items-center justify-center gap-2 rounded-xl bg-a2 px-6 py-3 font-semibold text-on transition-all hover:brightness-110 disabled:opacity-70"
+              >
+                {status === "sending" ? (
+                  <>Sending <Loader2 size={16} className="animate-spin" /></>
+                ) : (
+                  <>Send message <Send size={16} className="transition group-hover:translate-x-1 group-hover:-translate-y-1" /></>
+                )}
               </button>
-              <p className="text-center text-xs text-muted">Opens your email app with the message pre-filled.</p>
+              <div aria-live="polite" className="min-h-5 text-center text-sm">
+                {status === "sent" && (
+                  <p className="flex items-center justify-center gap-2 text-green-400"><CheckCircle2 size={16} /> Message sent! I&apos;ll get back to you soon.</p>
+                )}
+                {status === "error" && (
+                  <p className="flex flex-wrap items-center justify-center gap-x-2 text-red-400">
+                    <AlertCircle size={16} /> Couldn&apos;t send. Please try again or email
+                    <a href={`mailto:${profile.email}`} className="underline">{profile.email}</a>
+                  </p>
+                )}
+                {(status === "idle" || status === "sending") && <p className="text-xs text-muted">No login needed. Your message comes straight to my inbox.</p>}
+              </div>
             </form>
           </Reveal>
         </div>

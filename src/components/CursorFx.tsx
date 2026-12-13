@@ -15,13 +15,13 @@ export function CursorFx() {
     const canvas = ref.current!;
     const ctx = canvas.getContext("2d")!;
     let w = 0, h = 0, raf = 0, last = 0;
-    let colors = ["#8b5cf6", "#22d3ee", "#f472b6"];
+    let colors = ["#d9b779", "#ffffff", "#a9a9a9"];
     const ps: P[] = [];
     const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)];
 
     const readColors = () => {
       const cs = getComputedStyle(document.documentElement);
-      colors = ["--a1", "--a2", "--a3"].map((v) => cs.getPropertyValue(v).trim() || "#8b5cf6");
+      colors = ["--a1", "--a2", "--a3"].map((v) => cs.getPropertyValue(v).trim() || "#d9b779");
     };
     readColors();
     const resize = () => {

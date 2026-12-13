@@ -13,7 +13,7 @@ export function ParticleField() {
     const ctx = canvas.getContext("2d")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let w = 0, h = 0, dpr = 1, raf = 0, running = false, frame = 0;
-    let c1 = "#8b5cf6", c2 = "#22d3ee";
+    let c1 = "#d9b779", c2 = "#ffffff";
     let ps: P[] = [];
 
     const seed = () => {

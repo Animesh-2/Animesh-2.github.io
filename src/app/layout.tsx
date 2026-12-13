@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   icons: { icon: "/images/portfolioIcon.png" },
 };
 
-export const viewport: Viewport = { themeColor: "#07070d" };
+export const viewport: Viewport = { themeColor: "#000000" };
 
 const themeScript = `try{var t=localStorage.getItem('theme');if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='dark'}`;
 
